@@ -1,0 +1,10 @@
+groups:
+  - name: demo-checkout
+    rules:
+      - alert: DemoCheckoutErrorActive
+        expr: demo_checkout_error_active{component="legacy-checkout"} > 0
+        for: 4s
+        labels:
+          severity: warning
+        annotations:
+          summary: "The fictional checkout service reports a synthetic error."
